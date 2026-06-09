@@ -1,0 +1,30 @@
+classDiagram
+
+class EstrategiaPago{
+    <<interface>>
+    +realizarPago(monto:number)
+}
+
+class PagoTarjetaCredito{
+    +realizarPago(monto:number)
+}
+
+class PagoPayPal{
+    +realizarPago(monto:number)
+}
+
+class PagoTransferencia{
+    +realizarPago(monto:number)
+}
+
+class CarritoCompras{
+    -estrategiaPago : EstrategiaPago
+    +cambiarEstrategia(estrategia:EstrategiaPago)
+    +procesarPago(monto:number)
+}
+
+EstrategiaPago <|.. PagoTarjetaCredito
+EstrategiaPago <|.. PagoPayPal
+EstrategiaPago <|.. PagoTransferencia
+
+CarritoCompras --> EstrategiaPago : utiliza
